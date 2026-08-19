@@ -43,7 +43,7 @@ function showToast(message) {
 }
 
 function iconFor(type) {
-  return type === "tree" ? "dir" : "file";
+  return type === "tree" ? "DIR" : "TXT";
 }
 
 function basename(path) {

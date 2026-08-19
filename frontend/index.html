@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
+    <div class="page-shell">
     <header class="topbar">
       <div class="brand">
         <div class="mark">TG</div>
@@ -15,7 +16,11 @@
           <p id="repoRoot"></p>
         </div>
       </div>
-      <button id="initButton" class="primary">Initialize</button>
+      <div class="top-actions">
+        <span class="status-dot"></span>
+        <span class="status-text">local repository</span>
+        <button id="initButton" class="primary">Initialize</button>
+      </div>
     </header>
 
     <main class="layout">
@@ -31,7 +36,7 @@
         <div class="repo-strip">
           <div>
             <span class="label">Branch</span>
-            <strong>master</strong>
+            <strong class="metric">master</strong>
           </div>
           <div>
             <span class="label">HEAD</span>
@@ -39,14 +44,20 @@
           </div>
           <div>
             <span class="label">Index</span>
-            <strong id="indexCount">0 files</strong>
+            <strong id="indexCount" class="metric">0 files</strong>
           </div>
         </div>
 
         <div class="action-row">
-          <select id="fileSelect" multiple size="1"></select>
-          <button id="addButton">Add</button>
-          <input id="messageInput" type="text" placeholder="Commit message">
+          <div class="field">
+            <span class="field-label">Worktree</span>
+            <select id="fileSelect" multiple size="1"></select>
+          </div>
+          <button id="addButton">Stage</button>
+          <div class="field">
+            <span class="field-label">Commit</span>
+            <input id="messageInput" type="text" placeholder="Message">
+          </div>
           <button id="commitButton" class="primary">Commit</button>
         </div>
 
@@ -70,6 +81,7 @@
     </main>
 
     <div id="toast" class="toast hidden"></div>
+    </div>
     <script src="/app.js"></script>
   </body>
 </html>

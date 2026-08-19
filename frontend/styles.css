@@ -1,15 +1,22 @@
 :root {
   color-scheme: light;
-  --bg: #f6f8fa;
+  --bg: #eef2f7;
   --surface: #ffffff;
-  --line: #d8dee4;
-  --text: #24292f;
-  --muted: #57606a;
-  --accent: #1f883d;
-  --accent-dark: #1a7f37;
-  --blue: #0969da;
-  --code: #0a3069;
-  --shadow: 0 12px 30px rgba(31, 35, 40, 0.08);
+  --surface-soft: #f8fafc;
+  --line: #d9e0ea;
+  --line-strong: #b9c4d2;
+  --text: #1f2937;
+  --muted: #667085;
+  --faint: #98a2b3;
+  --accent: #15803d;
+  --accent-dark: #166534;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --code: #0f172a;
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 * {
@@ -19,9 +26,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.10), transparent 30rem),
+    linear-gradient(180deg, #f8fafc 0, var(--bg) 42rem);
   color: var(--text);
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 button,
@@ -31,35 +40,57 @@ select {
 }
 
 button {
-  height: 34px;
+  height: 36px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #f6f8fa;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fff, #f7f9fc);
   color: var(--text);
-  padding: 0 12px;
+  padding: 0 13px;
   cursor: pointer;
+  font-weight: 650;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
 
 button:hover {
-  border-color: #8c959f;
+  border-color: var(--line-strong);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.72;
+  transform: none;
 }
 
 button.primary {
-  background: var(--accent);
+  background: linear-gradient(180deg, #22a052, var(--accent));
   border-color: var(--accent-dark);
   color: #fff;
-  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(21, 128, 61, 0.20);
 }
 
 input,
 select {
-  height: 34px;
+  height: 36px;
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 7px;
   background: #fff;
   color: var(--text);
   padding: 0 10px;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #8bb5f8;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 code {
@@ -67,33 +98,45 @@ code {
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
 
+.page-shell {
+  min-height: 100vh;
+}
+
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  gap: 18px;
+  min-height: 78px;
+  padding: 14px 28px;
+  border-bottom: 1px solid rgba(217, 224, 234, 0.86);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   min-width: 0;
 }
 
 .mark {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 8px;
-  background: #24292f;
+  background:
+    linear-gradient(135deg, #111827, #334155 55%, #15803d);
   color: #fff;
-  font-weight: 800;
+  font-weight: 850;
+  letter-spacing: 0;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
 }
 
 h1,
@@ -103,27 +146,53 @@ p {
 }
 
 h1 {
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.2;
 }
 
 h2 {
-  font-size: 14px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 750;
+  text-transform: uppercase;
 }
 
 #repoRoot {
-  max-width: min(720px, 60vw);
+  max-width: min(720px, 58vw);
   overflow: hidden;
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.13);
+}
+
+.status-text {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
 .layout {
   display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(420px, 1fr) minmax(280px, 420px);
-  gap: 16px;
-  padding: 16px 24px 24px;
+  grid-template-columns: minmax(230px, 290px) minmax(430px, 1fr) minmax(300px, 430px);
+  gap: 18px;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 20px 28px 30px;
 }
 
 .rail,
@@ -137,16 +206,28 @@ h2 {
 .table-panel,
 .repo-strip,
 .action-row {
-  border: 1px solid var(--line);
+  border: 1px solid rgba(217, 224, 234, 0.92);
   border-radius: 8px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.main-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.rail,
+.preview,
+.table-panel,
+.repo-strip,
+.action-row {
+  box-shadow: var(--shadow-soft);
 }
 
 .rail,
 .preview {
   align-self: start;
   overflow: hidden;
-  box-shadow: var(--shadow);
 }
 
 .panel-head {
@@ -154,46 +235,70 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
-  padding: 10px 12px;
+  min-height: 47px;
+  padding: 11px 13px;
   border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fff, var(--surface-soft));
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  max-width: 140px;
-  padding: 0 8px;
+  max-width: 160px;
+  padding: 0 9px;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: #fff;
   color: var(--muted);
   font-size: 12px;
+  font-weight: 650;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .commit-list {
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 164px);
   overflow: auto;
 }
 
 .commit {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;
-  padding: 11px 12px;
+  padding: 12px 13px 12px 34px;
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
-  background: #fff;
+  background: transparent;
   text-align: left;
+  box-shadow: none;
+}
+
+.commit::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #94a3b8;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.commit:hover {
+  background: var(--blue-soft);
+  transform: none;
+  box-shadow: none;
 }
 
 .commit strong {
   display: block;
   overflow: hidden;
+  color: #253044;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -207,13 +312,14 @@ h2 {
 .repo-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .repo-strip > div {
   min-width: 0;
-  padding: 12px;
+  padding: 14px 15px;
   border-right: 1px solid var(--line);
 }
 
@@ -221,39 +327,75 @@ h2 {
   border-right: 0;
 }
 
-.label {
+.label,
+.field-label {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.metric {
+  display: block;
+  margin-top: 3px;
+  font-size: 17px;
+}
+
+#headHash {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .action-row {
   display: grid;
-  grid-template-columns: minmax(150px, 1.1fr) auto minmax(180px, 1.4fr) auto;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 10px;
+  grid-template-columns: minmax(160px, 1.1fr) auto minmax(190px, 1.4fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 14px;
+  padding: 12px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field-label {
+  margin-bottom: 5px;
 }
 
 #fileSelect {
-  height: 34px;
+  width: 100%;
+  height: 36px;
+}
+
+#messageInput {
+  width: 100%;
 }
 
 .tabs {
   display: flex;
-  gap: 6px;
+  gap: 7px;
   margin-bottom: -1px;
+  padding-left: 4px;
 }
 
 .tab {
+  min-width: 82px;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
+  color: var(--muted);
 }
 
 .tab.active {
   background: #fff;
   border-bottom-color: #fff;
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 800;
 }
 
 .table-panel {
@@ -262,12 +404,17 @@ h2 {
 
 .row {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 90px 82px;
+  grid-template-columns: 42px minmax(0, 1fr) 92px 82px;
   gap: 10px;
   align-items: center;
-  min-height: 42px;
-  padding: 0 12px;
+  min-height: 48px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.row:nth-child(even) {
+  background: rgba(248, 250, 252, 0.82);
 }
 
 .row:last-child {
@@ -279,13 +426,13 @@ h2 {
 }
 
 .row.file:hover {
-  background: #f6f8fa;
+  background: #edf5ff;
 }
 
 .row .path {
   overflow: hidden;
   color: var(--blue);
-  font-weight: 600;
+  font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -299,22 +446,40 @@ h2 {
 }
 
 .type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+  text-align: center;
+}
+
+.row .type {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+
+.empty {
+  padding: 28px 14px;
   color: var(--muted);
   text-align: center;
 }
 
-.empty {
-  padding: 24px 12px;
-  color: var(--muted);
-}
-
 .code {
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 164px);
   margin: 0;
   overflow: auto;
-  padding: 14px;
-  color: #24292f;
-  font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  padding: 16px;
+  background:
+    linear-gradient(90deg, rgba(37, 99, 235, 0.035) 0 1px, transparent 1px 100%),
+    #fbfdff;
+  background-size: 46px 100%;
+  color: #111827;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   white-space: pre-wrap;
 }
 
@@ -326,18 +491,18 @@ h2 {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  max-width: min(420px, calc(100vw - 48px));
-  padding: 12px 14px;
-  border: 1px solid var(--line);
+  max-width: min(440px, calc(100vw - 48px));
+  padding: 13px 15px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   border-radius: 8px;
-  background: #24292f;
+  background: #111827;
   color: #fff;
   box-shadow: var(--shadow);
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1120px) {
   .layout {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 250px minmax(0, 1fr);
   }
 
   .preview {
@@ -345,10 +510,16 @@ h2 {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .topbar {
+    position: static;
     align-items: stretch;
     flex-direction: column;
+    padding: 14px;
+  }
+
+  .top-actions {
+    justify-content: space-between;
   }
 
   #repoRoot {
@@ -365,8 +536,20 @@ h2 {
     padding: 12px;
   }
 
+  .rail {
+    order: 2;
+  }
+
+  .main-pane {
+    order: 1;
+  }
+
+  .preview {
+    order: 3;
+  }
+
   .row {
-    grid-template-columns: 28px minmax(0, 1fr) 72px;
+    grid-template-columns: 36px minmax(0, 1fr) 76px;
   }
 
   .row .mode {

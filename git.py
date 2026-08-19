@@ -115,8 +115,10 @@ def read_index():
     entry_data = data[12:-20]
     entries = []
     i = 0
-    while i + 62 <= len(entry_data):
+    for _ in range(num_entries):
         fields_end = i + 62
+        if fields_end > len(entry_data):
+            raise ValueError("invalid index: entry is truncated")
         fields = struct.unpack("!LLLLLLLLLL20sH", entry_data[i:fields_end])
         path_end = entry_data.index(b"\x00", fields_end)
         path = entry_data[fields_end:path_end]
@@ -124,8 +126,6 @@ def read_index():
         entry_len = ((62 + len(path) + 8) // 8) * 8
         i += entry_len
 
-    if len(entries) != num_entries:
-        raise ValueError("index expected {} entries, got {}".format(num_entries, len(entries)))
     return entries
 
 
