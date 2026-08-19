@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiny Git</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">TG</div>
+        <div>
+          <h1 id="repoName">Tiny Git</h1>
+          <p id="repoRoot"></p>
+        </div>
+      </div>
+      <button id="initButton" class="primary">Initialize</button>
+    </header>
+
+    <main class="layout">
+      <aside class="rail">
+        <div class="panel-head">
+          <h2>History</h2>
+          <span id="commitCount" class="pill">0</span>
+        </div>
+        <div id="commitList" class="commit-list"></div>
+      </aside>
+
+      <section class="main-pane">
+        <div class="repo-strip">
+          <div>
+            <span class="label">Branch</span>
+            <strong>master</strong>
+          </div>
+          <div>
+            <span class="label">HEAD</span>
+            <code id="headHash">none</code>
+          </div>
+          <div>
+            <span class="label">Index</span>
+            <strong id="indexCount">0 files</strong>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <select id="fileSelect" multiple size="1"></select>
+          <button id="addButton">Add</button>
+          <input id="messageInput" type="text" placeholder="Commit message">
+          <button id="commitButton" class="primary">Commit</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="tree">Files</button>
+          <button class="tab" data-tab="index">Staged</button>
+        </div>
+
+        <div id="treePanel" class="table-panel"></div>
+        <div id="indexPanel" class="table-panel hidden"></div>
+      </section>
+
+      <aside class="preview">
+        <div class="panel-head">
+          <h2>Preview</h2>
+          <span id="previewMeta" class="pill">select file</span>
+        </div>
+        <div id="previewEmpty" class="empty">No file selected.</div>
+        <pre id="previewContent" class="code hidden"></pre>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
